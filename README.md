@@ -1,6 +1,6 @@
 # Local Document Q&A (RAG Starter)
 
-A minimal, 100% pure-Python Retrieval-Augmented Generation (RAG) starter using ChromaDB and Hugging Face Transformers—no external apps or API keys required.
+A minimal, 100% pure-Python Retrieval-Augmented Generation (RAG) starter using ChromaDB and Hugging Face Transformers with no external apps or API keys required.
 
 ## Quickstart
 1. Install dependencies:
