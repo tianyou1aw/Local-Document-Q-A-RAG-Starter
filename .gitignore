@@ -1,0 +1,12 @@
+# Local vector database
+chroma_db/
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+venv/
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
