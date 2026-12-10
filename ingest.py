@@ -1,5 +1,6 @@
 import os
 import chromadb
+from pypdf import PdfReader
 
 DOCS_DIR = "./docs"
 DB_DIR = "./chroma_db"
@@ -13,16 +14,22 @@ def chunk_text(text, chunk_size=500, overlap=100):
         start += chunk_size - overlap
     return chunks
 
+def read_file(filepath):
+    if filepath.endswith(".pdf"):
+        reader = PdfReader(filepath)
+        return "\n".join(page.extract_text() or "" for page in reader.pages)
+    with open(filepath, "r", encoding="utf-8") as f:
+        return f.read()
+
 def main():
     client = chromadb.PersistentClient(path=DB_DIR)
     collection = client.get_or_create_collection(name="local_docs")
 
     for filename in os.listdir(DOCS_DIR):
-        if not filename.endswith((".txt", ".md")):
+        if not filename.endswith((".txt", ".md", ".pdf")):
             continue
         filepath = os.path.join(DOCS_DIR, filename)
-        with open(filepath, "r", encoding="utf-8") as f:
-            content = f.read()
+        content = read_file(filepath)
 
         chunks = chunk_text(content)
         ids = [f"{filename}_chunk_{i}" for i in range(len(chunks))]
@@ -37,3 +44,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
